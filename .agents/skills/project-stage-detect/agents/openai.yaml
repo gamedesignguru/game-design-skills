@@ -1,0 +1,3 @@
+display_name: "project-stage-detect"
+short_description: "Audits existing repositories or fresh workspaces to classify lifecycle stage, detect missing briefs or ADRs, and trigger"
+default_prompt: "Load project-stage-detect (pilot) from .skills/pilot/project-stage-detect/SKILL.md and follow its playbook."

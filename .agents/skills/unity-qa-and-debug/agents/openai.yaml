@@ -1,0 +1,3 @@
+display_name: "unity-qa-and-debug"
+short_description: "Runs 8-dimension QA passes, 3-strike hypothesis debugging, adversarial save-corruption/exploit checks, and Play Mode scr"
+default_prompt: "Load unity-qa-and-debug (proto) from .skills/proto/unity-qa-and-debug/SKILL.md and follow its playbook."

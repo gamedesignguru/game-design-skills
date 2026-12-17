@@ -1,0 +1,3 @@
+display_name: "market-roadmap"
+short_description: "Plans the commercial Paid Prototype Pipeline calendar from Free itch.io Paper Prototype and paid playtest slice through "
+default_prompt: "Load market-roadmap (profit) from .skills/profit/market-roadmap/SKILL.md and follow its playbook."

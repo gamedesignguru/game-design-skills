@@ -1,0 +1,41 @@
+name: CI Validation & Build
+
+on:
+  push:
+    branches: [main, production]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-skills-and-mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install MCP Server Dependencies
+        run: pip install -r mcp-server/requirements.txt
+      - name: Validate Skills, Adapters & Router Evals
+        run: |
+          python3 scripts/validate-skills.py --strict
+          python3 scripts/sync_adapters.py --check
+          python3 scripts/run_trigger_evals.py --check
+          python3 scripts/build_catalog_manifest.py
+      - name: Run MCP & Public Gateway Tests
+        run: |
+          python3 mcp-server/stdio_server.py --test
+          pytest mcp-server/tests/ -v
+
+  build-landing-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build Landing Site
+        working-directory: site
+        run: |
+          npm install
+          npm run build

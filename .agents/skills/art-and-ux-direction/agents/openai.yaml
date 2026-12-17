@@ -1,0 +1,3 @@
+display_name: "art-and-ux-direction"
+short_description: "Establishes visual identity, screen-flow map, HUD readability rules, input ergonomics, and 7-pass pre-implementation UX/"
+default_prompt: "Load art-and-ux-direction (pitch) from .skills/pitch/art-and-ux-direction/SKILL.md and follow its playbook."

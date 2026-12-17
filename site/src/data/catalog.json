@@ -1,0 +1,972 @@
+{
+  "framework": "Four Brothers Framework",
+  "repo": "gamedesignguru/game-design-skills",
+  "totalSkills": 32,
+  "totalEngines": 6,
+  "brothers": [
+    {
+      "id": "pitch",
+      "name": "Pitch",
+      "title": "Creative Director & Worldbuilder",
+      "accent": "#F59E0B",
+      "tagline": "Don't open Unity until the core loop actually works on paper.",
+      "summary": "Turning half-formed sparks into cohesive game pillars, canon-locked lore, clear HUD/UX direction, and low-fidelity prototypes that test whether an idea is fun before you write a line of C#.",
+      "samplePrompt": "@pitch I want a cozy roguelike deckbuilder about repairing haunted lighthouses. Help me explore the core loop and write a one-page brief.",
+      "handsOff": "Never writes production Unity C# (Proto), sprint tickets (Pilot), or Steam tag audits (Profit).",
+      "portrait": "images/brothers/pitch.png",
+      "skillCount": 7,
+      "skills": [
+        "art-and-ux-direction",
+        "creative-director",
+        "design-red-team",
+        "narrative-canon",
+        "one-page-gdd",
+        "prototype-strategy",
+        "spark-lens"
+      ]
+    },
+    {
+      "id": "pilot",
+      "name": "Pilot",
+      "title": "Producer & Scope Guardian",
+      "accent": "#06B6D4",
+      "tagline": "Scope creep kills more indie games than bad code.",
+      "summary": "Auditing where your project actually stands, interrogating vague feature ideas into crisp specs, slicing work into vertical tracer-bullet tickets, and running read-only /scope-check math against your git history.",
+      "samplePrompt": "@pilot Check my recent commits against design/game-brief.md and tell me what needs to go on the cut list before this weekend's milestone.",
+      "handsOff": "Never invents lore (Pitch), edits gameplay scripts (Proto), or prices your game (Profit).",
+      "portrait": "images/brothers/pilot.png",
+      "skillCount": 7,
+      "skills": [
+        "cut-list",
+        "grill-and-spec",
+        "milestone-gate",
+        "project-stage-detect",
+        "retro-and-env",
+        "scope-check",
+        "to-tickets"
+      ]
+    },
+    {
+      "id": "profit",
+      "name": "Profit",
+      "title": "Commercial Strategist & Storefront Lead",
+      "accent": "#10B981",
+      "tagline": "Great games still flop if Steam doesn't know who to show them to.",
+      "summary": "Treating commercial positioning as an upfront design constraint\u2014auditing Steam Coming Soon pages, optimizing top 20 tags against real comps, validating $3-$14.99 pricing, and planning Next Fest and email funnels.",
+      "samplePrompt": "@profit Audit my Steam tags against 8 comparable roguelike deckbuilders and map out an 8-week Next Fest runway.",
+      "handsOff": "Never refactors C# architecture (Proto), rewrites story canon (Pitch), or publishes pages externally without confirmation.",
+      "portrait": "images/brothers/profit.png",
+      "skillCount": 6,
+      "skills": [
+        "market-roadmap",
+        "pitch-and-festival",
+        "pricing-and-economy",
+        "steam-page-audit",
+        "steam-tag-optimizer",
+        "trailer-and-devlog"
+      ]
+    },
+    {
+      "id": "proto",
+      "name": "Proto",
+      "title": "Lead Unity 6 Engineer & Feel Specialist",
+      "accent": "#A855F7",
+      "tagline": "Clean architecture, crisp hit-stop, zero-drama builds.",
+      "summary": "Building ScriptableObject-driven Unity 6 C# systems, driving the live Unity Editor via MCP and Unity CLI, turning briefs into playable vertical slices, diagnosing dead game feel, running 8-dim QA, and shipping builds.",
+      "samplePrompt": "@proto Build the vertical slice for the parry mechanic in Unity 6, then run a feel pass and check for GC allocations.",
+      "handsOff": "Never expands scope without Pilot's /scope-check or alters core pillars without Pitch.",
+      "portrait": "images/brothers/proto.png",
+      "skillCount": 12,
+      "skills": [
+        "build-and-ship",
+        "game-feel-and-playability",
+        "gameplay-disciplines",
+        "unity-asset-pipeline",
+        "unity-code-reviewer",
+        "unity-csharp-architecture",
+        "unity-data-and-saves",
+        "unity-dots-and-perf",
+        "unity-mcp-cli-bridge",
+        "unity-qa-and-debug",
+        "unity-ui-systems",
+        "unity-vertical-slice"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "art-and-ux-direction",
+      "brother": "pitch",
+      "layer": "workflow",
+      "description": "Establishes visual identity, screen-flow map, HUD readability rules, input ergonomics, and 7-pass pre-implementation UX/UI wireframe specs (compatible with Excalidraw & ui-vision-review).",
+      "triggers": [
+        "art direction",
+        "ux design",
+        "screen flow map",
+        "wireframe audit"
+      ],
+      "negative_triggers": [
+        "Do NOT write Unity UGUI/UI Toolkit C# scripts directly (route to Proto unity-ui-systems)."
+      ],
+      "upstream_heritage": [
+        "Claude-Code-Game-Studios",
+        "fagemx/gstack-game"
+      ],
+      "mcp_tools": [],
+      "artifacts": [
+        "design/ux-direction.md",
+        "design/screen-flow-map.md"
+      ],
+      "path": ".skills/pitch/art-and-ux-direction/SKILL.md"
+    },
+    {
+      "name": "creative-director",
+      "brother": "pitch",
+      "layer": "workflow",
+      "description": "Defines 3-5 creative pillars, 6 Ps intake, Fantasy/Loop/Twist framing, and the W.A.R. Model (Worlds, Activities, Resources) while resolving cross-discipline conflicts.",
+      "triggers": [
+        "define game pillars",
+        "creative direction",
+        "war model",
+        "6 ps game intake"
+      ],
+      "negative_triggers": [
+        "Do NOT implement mechanics in C# (route to Proto) or write sprint schedules (route to Pilot)."
+      ],
+      "upstream_heritage": [
+        "NVlabs/Skill2Env",
+        "fagemx/gstack-game"
+      ],
+      "mcp_tools": [
+        "pitch_evaluate_concept",
+        "pitch_scope_traps"
+      ],
+      "artifacts": [
+        "design/pillars-and-war.md"
+      ],
+      "path": ".skills/pitch/creative-director/SKILL.md"
+    },
+    {
+      "name": "design-red-team",
+      "brother": "pitch",
+      "layer": "workflow",
+      "description": "Clean-room evidence-based game design critique separating verified facts from assumptions and running 7-persona player walkthroughs to catch core loop, onboarding, and balance flaws early.",
+      "triggers": [
+        "critique my game design",
+        "red team design",
+        "find flaws in loop",
+        "ftue review"
+      ],
+      "negative_triggers": [
+        "Do NOT use during raw spark ideation before the developer wants critique (use spark-lens)."
+      ],
+      "upstream_heritage": [
+        "Yuki001/game-dev-skills",
+        "fagemx/gstack-game",
+        "Roobyx/awesome-game-design"
+      ],
+      "mcp_tools": [
+        "pitch_scope_traps"
+      ],
+      "artifacts": [
+        "design/red-team-review.md"
+      ],
+      "path": ".skills/pitch/design-red-team/SKILL.md"
+    },
+    {
+      "name": "narrative-canon",
+      "brother": "pitch",
+      "layer": "workflow",
+      "description": "Enforces canon-first reading from design/narrative/ and maps the S.T.O.R.Y. Model (Stages, Storylines, Characters, Classes, Conversations) before drafting lore or dialogue.",
+      "triggers": [
+        "worldbuilding canon",
+        "story model",
+        "characters and dialogue",
+        "narrative design"
+      ],
+      "negative_triggers": [
+        "Do NOT invent contradicting lore if canon files are missing without flagging NEEDS_CONTEXT."
+      ],
+      "upstream_heritage": [
+        "Claude-Code-Game-Studios"
+      ],
+      "mcp_tools": [],
+      "artifacts": [
+        "design/narrative/canon.md"
+      ],
+      "path": ".skills/pitch/narrative-canon/SKILL.md"
+    },
+    {
+      "name": "one-page-gdd",
+      "brother": "pitch",
+      "layer": "workflow",
+      "description": "Authors design/game-brief.md (minimal rigor) or modular SCOPE + W.A.R. system GDDs (standard/full rigor) with explicit Locked, Provisional, and Pending status tags.",
+      "triggers": [
+        "write game brief",
+        "one page gdd",
+        "scope schema",
+        "system design doc"
+      ],
+      "negative_triggers": [
+        "Do NOT create multi-page GDD bloat when modes.rigor is minimal."
+      ],
+      "upstream_heritage": [
+        "awesome-gamedev-agent-skills",
+        "Claude-Code-Game-Studios"
+      ],
+      "mcp_tools": [
+        "pitch_evaluate_concept"
+      ],
+      "artifacts": [
+        "design/game-brief.md",
+        "design/gdd/"
+      ],
+      "path": ".skills/pitch/one-page-gdd/SKILL.md"
+    },
+    {
+      "name": "prototype-strategy",
+      "brother": "pitch",
+      "layer": "workflow",
+      "description": "Selects the lowest-fidelity validation test (Paper, Excalidraw Clickable, Wizard-of-Oz, or Throwaway HTML/JS) to prove core loop fun before writing production Unity C#.",
+      "triggers": [
+        "prototype strategy",
+        "paper prototype",
+        "validate core loop",
+        "test idea before unity"
+      ],
+      "negative_triggers": [
+        "Do NOT build production Unity .asmdef systems or polish shaders here (route to Proto unity-vertical-slice)."
+      ],
+      "upstream_heritage": [
+        "sethdford/claude-skills",
+        "Yuki001/game-dev-skills"
+      ],
+      "mcp_tools": [],
+      "artifacts": [
+        "design/prototype-plan.md",
+        "prototypes/"
+      ],
+      "path": ".skills/pitch/prototype-strategy/SKILL.md"
+    },
+    {
+      "name": "spark-lens",
+      "brother": "pitch",
+      "layer": "workflow",
+      "description": "Protects fragile early game ideas from premature scoring or feature bloat while exploring the design space, core fantasy, and emotional imprint.",
+      "triggers": [
+        "brainstorm game idea",
+        "new game spark",
+        "explore design space"
+      ],
+      "negative_triggers": [
+        "Do NOT score scope points or write Unity C# during spark exploration."
+      ],
+      "upstream_heritage": [
+        "fagemx/gstack-game",
+        "abagames/agentic-gamedev-skills"
+      ],
+      "mcp_tools": [
+        "pitch_evaluate_concept"
+      ],
+      "artifacts": [
+        "design/sparks/spark-notes.md"
+      ],
+      "path": ".skills/pitch/spark-lens/SKILL.md"
+    },
+    {
+      "name": "cut-list",
+      "brother": "pilot",
+      "layer": "workflow",
+      "description": "Applies ADD, KEEP, DEFER, and CUT triage to trim non-essential scope, separate Critical Path from Deferred Shell/Meta, and lock a concrete shippable polish list.",
+      "triggers": [
+        "cut list",
+        "trim scope",
+        "scope-check failed",
+        "defer features"
+      ],
+      "negative_triggers": [
+        "Do NOT silently delete user code; write recommendations to production/cut-list.md and confirm before removing files."
+      ],
+      "upstream_heritage": [
+        "Claude-Code-Game-Studios",
+        "fagemx/gstack-game"
+      ],
+      "mcp_tools": [
+        "pilot_fellowship_triage"
+      ],
+      "artifacts": [
+        "production/cut-list.md"
+      ],
+      "path": ".skills/pilot/cut-list/SKILL.md"
+    },
+    {
+      "name": "grill-and-spec",
+      "brother": "pilot",
+      "layer": "workflow",
+      "description": "Interrogates ambiguous feature requests via structured /grill-me questioning, sharpens domain terminology, and synthesizes decisions into a crisp PRD, ADR, and 4-phase backward SCOPE plan (Gold to Prototype).",
+      "triggers": [
+        "grill me",
+        "spec this feature",
+        "backward plan",
+        "write adr"
+      ],
+      "negative_triggers": [
+        "Do NOT write production C# before decisions are locked."
+      ],
+      "upstream_heritage": [
+        "mattpocock/skills",
+        "BMad Game Dev Studio"
+      ],
+      "mcp_tools": [
+        "pilot_backward_plan"
+      ],
+      "artifacts": [
+        "production/specs/",
+        "design/adr/"
+      ],
+      "path": ".skills/pilot/grill-and-spec/SKILL.md"
+    },
+    {
+      "name": "milestone-gate",
+      "brother": "pilot",
+      "layer": "workflow",
+      "description": "Validates phase readiness across design, architecture, QA, and commercial evidence, and propagates GDD/brief changes cleanly across affected tickets and ADRs.",
+      "triggers": [
+        "milestone review",
+        "gate check",
+        "ready for alpha",
+        "propagate design change"
+      ],
+      "negative_triggers": [
+        "Do NOT block solo minimal rigor sessions with ceremonial gates unless requested or shipping."
+      ],
+      "upstream_heritage": [
+        "Claude-Code-Game-Studios"
+      ],
+      "mcp_tools": [
+        "pilot_scope_check"
+      ],
+      "artifacts": [
+        "production/milestone-gate.md"
+      ],
+      "path": ".skills/pilot/milestone-gate/SKILL.md"
+    },
+    {
+      "name": "project-stage-detect",
+      "brother": "pilot",
+      "layer": "workflow",
+      "description": "Audits existing repositories or fresh workspaces to classify lifecycle stage, detect missing briefs or ADRs, and trigger Grant/Fellowship Fast-Track triage when deadlines are within 14 days.",
+      "triggers": [
+        "project stage",
+        "audit repo",
+        "where does project stand",
+        "fellowship triage"
+      ],
+      "negative_triggers": [
+        "Do NOT write gameplay code or invent lore during stage detection."
+      ],
+      "upstream_heritage": [
+        "Claude-Code-Game-Studios",
+        "fagemx/gstack-game"
+      ],
+      "mcp_tools": [
+        "pilot_fellowship_triage"
+      ],
+      "artifacts": [
+        "production/stage-audit.md"
+      ],
+      "path": ".skills/pilot/project-stage-detect/SKILL.md"
+    },
+    {
+      "name": "retro-and-env",
+      "brother": "pilot",
+      "layer": "workflow",
+      "description": "Reviews sprint velocity, bug density, and AI-agent environment friction (rules, hooks, skills) in a living process_log.md with at most 3 concrete action items.",
+      "triggers": [
+        "retro",
+        "process log",
+        "improve skills",
+        "what slowed us down"
+      ],
+      "negative_triggers": [
+        "Do NOT generate a 15-item wish list; cap improvements strictly at 3 concrete actions."
+      ],
+      "upstream_heritage": [
+        "mattpocock/skills",
+        "fagemx/gstack-game"
+      ],
+      "mcp_tools": [],
+      "artifacts": [
+        "docs/process_log.md",
+        "production/retro.md"
+      ],
+      "path": ".skills/pilot/retro-and-env/SKILL.md"
+    },
+    {
+      "name": "scope-check",
+      "brother": "pilot",
+      "layer": "workflow",
+      "description": "Read-only static analysis comparing baseline scope docs against git log and code diffs using deterministic Net Scope Change percentage math; emits PASS, CONCERNS, FAIL, or NOT ASSESSED.",
+      "triggers": [
+        "scope check",
+        "check scope creep",
+        "compare git to brief"
+      ],
+      "negative_triggers": [
+        "Do NOT edit gameplay scripts or rubber-stamp empty templates as PASS."
+      ],
+      "upstream_heritage": [
+        "Claude-Code-Game-Studios"
+      ],
+      "mcp_tools": [
+        "pilot_scope_check"
+      ],
+      "artifacts": [
+        "production/scope-check-report.md"
+      ],
+      "path": ".skills/pilot/scope-check/SKILL.md"
+    },
+    {
+      "name": "to-tickets",
+      "brother": "pilot",
+      "layer": "workflow",
+      "description": "Breaks locked specs into vertical tracer-bullet tickets with explicit blocking edges and verifiable acceptance criteria in production/sprints/.",
+      "triggers": [
+        "create tickets",
+        "sprint plan",
+        "tracer bullets",
+        "break down tasks"
+      ],
+      "negative_triggers": [
+        "Do NOT create horizontal layer-only tasks that delay playable verification."
+      ],
+      "upstream_heritage": [
+        "mattpocock/skills",
+        "Claude-Code-Game-Studios"
+      ],
+      "mcp_tools": [
+        "pilot_backward_plan"
+      ],
+      "artifacts": [
+        "production/sprints/current-sprint.md"
+      ],
+      "path": ".skills/pilot/to-tickets/SKILL.md"
+    },
+    {
+      "name": "market-roadmap",
+      "brother": "profit",
+      "layer": "workflow",
+      "description": "Plans the commercial Paid Prototype Pipeline calendar from Free itch.io Paper Prototype and paid playtest slice through 8-week Steam Coming Soon buffer, Steam Demo, single Next Fest entry, and email funnels.",
+      "triggers": [
+        "marketing roadmap",
+        "launch calendar",
+        "next fest plan",
+        "paid prototype pipeline"
+      ],
+      "negative_triggers": [
+        "Do NOT publish pages, schedule festivals, or send outreach externally without explicit confirmation."
+      ],
+      "upstream_heritage": [
+        "GarrettPetersen/indie-game-marketing-skills",
+        "GameDesignGuru/Paid-Prototype-Pipeline"
+      ],
+      "mcp_tools": [
+        "profit_funnel_emails",
+        "profit_lead_magnets"
+      ],
+      "artifacts": [
+        "marketing/roadmap.md"
+      ],
+      "path": ".skills/profit/market-roadmap/SKILL.md"
+    },
+    {
+      "name": "pitch-and-festival",
+      "brother": "profit",
+      "layer": "workflow",
+      "description": "Evaluates publisher, investor, and Unity Fellowship/grant pitch readiness, maps 12-month Paid Prototype milestones, designs zero-cost lead magnets, and tracks festival deadlines.",
+      "triggers": [
+        "fellowship pitch",
+        "publisher pitch",
+        "festival deadlines",
+        "lead magnet"
+      ],
+      "negative_triggers": [
+        "Do NOT submit applications or outreach emails automatically without explicit user sign-off."
+      ],
+      "upstream_heritage": [
+        "fagemx/gstack-game",
+        "tea-x-random/unity-game-skills",
+        "emaillists.my/emalie-mcp"
+      ],
+      "mcp_tools": [
+        "profit_lead_magnets",
+        "profit_funnel_emails",
+        "profit_genre_benchmarks"
+      ],
+      "artifacts": [
+        "marketing/pitch-and-festivals.md"
+      ],
+      "path": ".skills/profit/pitch-and-festival/SKILL.md"
+    },
+    {
+      "name": "pricing-and-economy",
+      "brother": "profit",
+      "layer": "workflow",
+      "description": "Validates Paid Prototype pricing hypotheses ($3 slice, $7.99-$14.99 Steam launch), pulls Boxleiter and W.A.R. DNA benchmarks, maps Steamworks regional PPP tiers, and audits Sink/Faucet in-game economies.",
+      "triggers": [
+        "price my game",
+        "pricing strategy",
+        "economy balance",
+        "genre benchmarks"
+      ],
+      "negative_triggers": [
+        "Do NOT change live Steamworks pricing or implement Unity economy code directly (route code to Proto)."
+      ],
+      "upstream_heritage": [
+        "GarrettPetersen/indie-game-marketing-skills",
+        "fagemx/gstack-game",
+        "tea-x-random/unity-game-skills"
+      ],
+      "mcp_tools": [
+        "profit_genre_benchmarks",
+        "profit_find_comps"
+      ],
+      "artifacts": [
+        "marketing/pricing-and-economy.md"
+      ],
+      "path": ".skills/profit/pricing-and-economy/SKILL.md"
+    },
+    {
+      "name": "steam-page-audit",
+      "brother": "profit",
+      "layer": "workflow",
+      "description": "Audits Steam Coming Soon and live store pages for conversion readiness, capsule readability, short-description hook, and authentic gameplay screenshots over concept art.",
+      "triggers": [
+        "audit steam page",
+        "steam conversion",
+        "capsule critique",
+        "storefront copy"
+      ],
+      "negative_triggers": [
+        "Do NOT update live Steamworks pages directly; draft locally and require confirmation."
+      ],
+      "upstream_heritage": [
+        "GarrettPetersen/indie-game-marketing-skills",
+        "emaillists.my/emalie-mcp"
+      ],
+      "mcp_tools": [
+        "profit_steam_positioning",
+        "profit_steam_sentiment"
+      ],
+      "artifacts": [
+        "marketing/steam-audit.md"
+      ],
+      "path": ".skills/profit/steam-page-audit/SKILL.md"
+    },
+    {
+      "name": "steam-tag-optimizer",
+      "brother": "profit",
+      "layer": "workflow",
+      "description": "Executes the 4-part Steam Tag Wizard workflow using W.A.R. DNA comp matching across 21,000+ Steam titles to profile 5-10 comparables, prioritize Top 5 genre tags, and tune the Top 20 similarity pool.",
+      "triggers": [
+        "optimize steam tags",
+        "find steam comps",
+        "war dna",
+        "tag wizard"
+      ],
+      "negative_triggers": [
+        "Do NOT invent competitor metrics; query live Strapi/Steam tools or clearly mark offline estimates."
+      ],
+      "upstream_heritage": [
+        "GarrettPetersen/indie-game-marketing-skills",
+        "emaillists.my/emalie-mcp"
+      ],
+      "mcp_tools": [
+        "profit_find_comps",
+        "profit_steam_search"
+      ],
+      "artifacts": [
+        "marketing/steam-tags.md"
+      ],
+      "path": ".skills/profit/steam-tag-optimizer/SKILL.md"
+    },
+    {
+      "name": "trailer-and-devlog",
+      "brother": "profit",
+      "layer": "workflow",
+      "description": "Produces 45-second gameplay-first trailer shot plans, timecoded reviews, Shorts/devlog hooks, and press-pitching checklists under strict external-action confirmation rules.",
+      "triggers": [
+        "trailer script",
+        "review game trailer",
+        "devlog ideas",
+        "press outreach"
+      ],
+      "negative_triggers": [
+        "Do NOT send press emails, DM creators, or upload videos without explicit developer confirmation."
+      ],
+      "upstream_heritage": [
+        "GarrettPetersen/indie-game-marketing-skills",
+        "Playgama/gamedev-skills"
+      ],
+      "mcp_tools": [
+        "profit_steam_positioning"
+      ],
+      "artifacts": [
+        "marketing/trailer-plan.md"
+      ],
+      "path": ".skills/profit/trailer-and-devlog/SKILL.md"
+    },
+    {
+      "name": "build-and-ship",
+      "brother": "proto",
+      "layer": "layer-c",
+      "description": "Automates WebGL/Windows Unity 6 build verification, itch.io butler pushes, SteamPipe (app_build, steamcmd, SetLive) checklists, git changelogs, and player-facing patch notes.",
+      "triggers": [
+        "ship build",
+        "itch publish",
+        "steam build",
+        "webgl build",
+        "release checklist"
+      ],
+      "negative_triggers": [
+        "Do NOT push live to Steam SetLive or public itch.io channels without explicit developer confirmation."
+      ],
+      "upstream_heritage": [
+        "awesome-gamedev-agent-skills",
+        "fagemx/gstack-game",
+        "Claude-Code-Game-Studios"
+      ],
+      "mcp_tools": [],
+      "artifacts": [
+        "production/release-checklist.md",
+        "CHANGELOG.md"
+      ],
+      "path": ".skills/proto/build-and-ship/SKILL.md"
+    },
+    {
+      "name": "game-feel-and-playability",
+      "brother": "proto",
+      "layer": "layer-c",
+      "description": "Diagnoses flat or unresponsive mechanics using a 7-dimension (/14) Game Feel rubric (hit-stop, trauma shake, squash-stretch, input rhythm, audio punch) and a 6-dimension (/12) Playability rubric.",
+      "triggers": [
+        "game feel",
+        "juice pass",
+        "feel pass",
+        "playability review",
+        "combat feels flat"
+      ],
+      "negative_triggers": [
+        "Do NOT mask broken core mechanics with particles before checking rule clarity and input responsiveness."
+      ],
+      "upstream_heritage": [
+        "fagemx/gstack-game",
+        "awesome-gamedev-agent-skills"
+      ],
+      "mcp_tools": [
+        "proto_feel_playability_rubric"
+      ],
+      "artifacts": [
+        "production/feel-audit.md"
+      ],
+      "path": ".skills/proto/game-feel-and-playability/SKILL.md"
+    },
+    {
+      "name": "gameplay-disciplines",
+      "brother": "proto",
+      "layer": "layer-c",
+      "description": "Modular Unity 6 implementation playbook covering 2D/3D movement, cameras, input buffering, physics tuning, URP/HLSL shaders, procedural generation, audio buses, and enemy/unit AI (FSM, BT, Utility, GOAP).",
+      "triggers": [
+        "character controller",
+        "camera system",
+        "input buffer",
+        "enemy ai",
+        "shader urp",
+        "procedural generation"
+      ],
+      "negative_triggers": [
+        "Do NOT over-engineer GOAP/DOTS when a clean 3-state FSM satisfies the prototype ticket."
+      ],
+      "upstream_heritage": [
+        "awesome-gamedev-agent-skills"
+      ],
+      "mcp_tools": [],
+      "artifacts": [
+        "Assets/_Project/Scripts/Gameplay/"
+      ],
+      "path": ".skills/proto/gameplay-disciplines/SKILL.md"
+    },
+    {
+      "name": "unity-asset-pipeline",
+      "brother": "proto",
+      "layer": "layer-b",
+      "description": "Automates Excalidraw wireframe staging, 2D tilemap workflows (Tiled/SuperTiled2Unity and LDtk/LDtkToUnity), sprite/pixel-art camera setup, unused template package trimming, and .meta/license hygiene.",
+      "triggers": [
+        "import assets",
+        "tilemap pipeline",
+        "tiled",
+        "ldtk",
+        "excalidraw sprites",
+        "trim unity packages"
+      ],
+      "negative_triggers": [
+        "Do NOT create, rename, move, or delete Unity assets without updating or removing paired .meta files."
+      ],
+      "upstream_heritage": [
+        "tea-x-random/unity-game-skills",
+        "Unity-Technologies/skills",
+        "fagemx/gstack-game"
+      ],
+      "mcp_tools": [],
+      "artifacts": [
+        "Assets/_Project/Art/",
+        "Packages/manifest.json"
+      ],
+      "path": ".skills/proto/unity-asset-pipeline/SKILL.md"
+    },
+    {
+      "name": "unity-code-reviewer",
+      "brother": "proto",
+      "layer": "layer-a",
+      "description": "Executes a 3-pass Unity 6 C# review covering Pass 0 (design intent survival), Pass 1 (frame budget, GC allocations, physics sync), and Pass 2 (C# quality and Unity anti-patterns).",
+      "triggers": [
+        "review unity code",
+        "c# code review",
+        "check gc allocations"
+      ],
+      "negative_triggers": [
+        "Do NOT rewrite game design pillars during a technical code review."
+      ],
+      "upstream_heritage": [
+        "MuharremTozan/unity-agent-skills",
+        "fagemx/gstack-game"
+      ],
+      "mcp_tools": [],
+      "artifacts": [
+        "production/code-review.md"
+      ],
+      "path": ".skills/proto/unity-code-reviewer/SKILL.md"
+    },
+    {
+      "name": "unity-csharp-architecture",
+      "brother": "proto",
+      "layer": "layer-a",
+      "description": "Enforces Unity 6 ScriptableObject-to-MonoBehaviour bridges, .asmdef boundaries, pure C# Core rules decoupled from UI, seam-first third-party adapters, Windows MAX_PATH short-path hygiene, and prototype-to-DDD refactoring.",
+      "triggers": [
+        "unity architecture",
+        "c# script",
+        "scriptableobject",
+        "asmdef",
+        "refactor prototype"
+      ],
+      "negative_triggers": [
+        "Do NOT expand GDD scope without Pilot scope-check."
+      ],
+      "upstream_heritage": [
+        "MuharremTozan/unity-agent-skills",
+        "Yuki001/game-dev-skills",
+        "IdoCohen560/claude-unity-game-studio"
+      ],
+      "mcp_tools": [
+        "proto_unity_preflight"
+      ],
+      "artifacts": [
+        "Assets/Scripts/Core/",
+        "Assets/Scripts/Gameplay/"
+      ],
+      "path": ".skills/proto/unity-csharp-architecture/SKILL.md"
+    },
+    {
+      "name": "unity-data-and-saves",
+      "brother": "proto",
+      "layer": "layer-a",
+      "description": "Implements DTO-based JSON/binary save serialization, autosave slots, atomic file writes, PlayerPrefs/IndexedDB WebGL compatibility, and versioned save schema migrations.",
+      "triggers": [
+        "save system",
+        "persistence",
+        "save migration",
+        "json save"
+      ],
+      "negative_triggers": [
+        "Do NOT serialize raw MonoBehaviour references or skip version fields on save DTOs."
+      ],
+      "upstream_heritage": [
+        "MuharremTozan/unity-agent-skills",
+        "awesome-gamedev-agent-skills"
+      ],
+      "mcp_tools": [],
+      "artifacts": [
+        "Assets/Scripts/Core/Persistence/"
+      ],
+      "path": ".skills/proto/unity-data-and-saves/SKILL.md"
+    },
+    {
+      "name": "unity-dots-and-perf",
+      "brother": "proto",
+      "layer": "layer-a",
+      "description": "Guides CPU vs GPU profiling, draw-call batching, object pooling, Burst/Jobs parallelization, and DOTS/ECS hot paths when frame budgets require it.",
+      "triggers": [
+        "optimize unity",
+        "frame rate drop",
+        "object pooling",
+        "dots ecs burst"
+      ],
+      "negative_triggers": [
+        "Do NOT prematurely convert simple MonoBehaviour prototypes to DOTS/ECS without profiling evidence."
+      ],
+      "upstream_heritage": [
+        "MuharremTozan/unity-agent-skills",
+        "awesome-gamedev-agent-skills",
+        "IdoCohen560/claude-unity-game-studio"
+      ],
+      "mcp_tools": [],
+      "artifacts": [
+        "production/perf-audit.md"
+      ],
+      "path": ".skills/proto/unity-dots-and-perf/SKILL.md"
+    },
+    {
+      "name": "unity-mcp-cli-bridge",
+      "brother": "proto",
+      "layer": "layer-b",
+      "description": "Drives live Unity 6 Editors and cold-starts via standalone unity CLI (com.unity.pipeline) and Unity MCP with preflight checks, fast --project-path targeting, dryRun rehearsal, NeverInSemi gates, and Domain Reload rollback safety.",
+      "triggers": [
+        "unity cli",
+        "unity pipeline",
+        "unity mcp",
+        "run unity tests",
+        "inspect scene"
+      ],
+      "negative_triggers": [
+        "Do NOT edit .unity scene YAML or .prefab files manually on disk when Editor/MCP tools are available."
+      ],
+      "upstream_heritage": [
+        "tea-x-random/unity-game-skills",
+        "Besty0728/Unity-Skills",
+        "Unity-Technologies/skills"
+      ],
+      "mcp_tools": [
+        "proto_unity_preflight"
+      ],
+      "artifacts": [
+        "Temp/UIReview/"
+      ],
+      "path": ".skills/proto/unity-mcp-cli-bridge/SKILL.md"
+    },
+    {
+      "name": "unity-qa-and-debug",
+      "brother": "proto",
+      "layer": "layer-c",
+      "description": "Runs 8-dimension QA passes, 3-strike hypothesis debugging, adversarial save-corruption/exploit checks, and Play Mode screenshot visual QA via ui-vision-review.",
+      "triggers": [
+        "qa pass",
+        "debug bug",
+        "smoke check",
+        "soak test",
+        "visual qa"
+      ],
+      "negative_triggers": [
+        "Do NOT guess blindly past 2 failed hypotheses; apply 3-strike root-cause escalation."
+      ],
+      "upstream_heritage": [
+        "fagemx/gstack-game",
+        "Claude-Code-Game-Studios"
+      ],
+      "mcp_tools": [],
+      "artifacts": [
+        "production/qa-report.md"
+      ],
+      "path": ".skills/proto/unity-qa-and-debug/SKILL.md"
+    },
+    {
+      "name": "unity-ui-systems",
+      "brother": "proto",
+      "layer": "layer-a",
+      "description": "Builds UI Toolkit MVVM data-bound interfaces and UGUI responsive Canvas layouts with safe areas, gamepad/keyboard focus navigation, TextMeshPro legibility, and ui-vision-review screenshot verification.",
+      "triggers": [
+        "unity ui",
+        "ugui canvas",
+        "ui toolkit",
+        "hud layout"
+      ],
+      "negative_triggers": [
+        "Do NOT invent game economy rules without checking Pitch's ux-direction.md."
+      ],
+      "upstream_heritage": [
+        "MuharremTozan/unity-agent-skills",
+        "IdoCohen560/claude-unity-game-studio",
+        "awesome-gamedev-agent-skills"
+      ],
+      "mcp_tools": [],
+      "artifacts": [
+        "Assets/Scripts/UI/"
+      ],
+      "path": ".skills/proto/unity-ui-systems/SKILL.md"
+    },
+    {
+      "name": "unity-vertical-slice",
+      "brother": "proto",
+      "layer": "layer-c",
+      "description": "Converts a Pitch brief or Pilot tracer-bullet ticket into a playable, Play-Mode-verified Unity 6 vertical slice and iterates through structured playtest loops.",
+      "triggers": [
+        "build vertical slice",
+        "implement prototype",
+        "playable slice",
+        "unity mvp"
+      ],
+      "negative_triggers": [
+        "Do NOT add unapproved features outside the active Pilot ticket without running scope-check."
+      ],
+      "upstream_heritage": [
+        "awesome-gamedev-agent-skills",
+        "fagemx/gstack-game",
+        "Claude-Code-Game-Studios"
+      ],
+      "mcp_tools": [
+        "proto_unity_preflight"
+      ],
+      "artifacts": [
+        "Assets/_Project/Scenes/",
+        "Assets/_Project/Scripts/"
+      ],
+      "path": ".skills/proto/unity-vertical-slice/SKILL.md"
+    }
+  ],
+  "engines": [
+    {
+      "id": "bevy",
+      "name": "bevy-engine-pack",
+      "description": "Lazy-loaded Bevy (Rust ECS) engineering pack activated only when project.yaml sets engine: bevy. Covers Plugins, States, Resources, Events, and wasm32/native release builds.",
+      "path": "engines/bevy/SKILL.md"
+    },
+    {
+      "id": "godot",
+      "name": "godot-engine-pack",
+      "description": "Lazy-loaded Godot 4.x engineering pack activated only when project.yaml sets engine: godot or the user explicitly switches engines. Replaces Unity C# runtime skills while keeping Pitch, Pilot, and Profit intact.",
+      "path": "engines/godot/SKILL.md"
+    },
+    {
+      "id": "phaser",
+      "name": "phaser-engine-pack",
+      "description": "Lazy-loaded Phaser 3 (TypeScript/HTML5) pack activated only when project.yaml sets engine: phaser. Ideal for instant web prototypes and itch.io WebGL/Canvas games.",
+      "path": "engines/phaser/SKILL.md"
+    },
+    {
+      "id": "roblox",
+      "name": "roblox-engine-pack",
+      "description": "Lazy-loaded Roblox Studio (Luau / Rojo) engineering pack activated only when project.yaml sets engine: roblox.",
+      "path": "engines/roblox/SKILL.md"
+    },
+    {
+      "id": "threejs",
+      "name": "threejs-engine-pack",
+      "description": "Lazy-loaded Three.js / React Three Fiber 3D web pack activated only when project.yaml sets engine: threejs.",
+      "path": "engines/threejs/SKILL.md"
+    },
+    {
+      "id": "unreal",
+      "name": "unreal-engine-pack",
+      "description": "Lazy-loaded Unreal Engine 5 engineering pack activated only when project.yaml sets engine: unreal. Covers C++/Blueprint boundaries, Gameplay Ability System (GAS), Enhanced Input, and UAT packaging.",
+      "path": "engines/unreal/SKILL.md"
+    }
+  ]
+}

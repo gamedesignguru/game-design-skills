@@ -1,0 +1,3 @@
+display_name: "steam-page-audit"
+short_description: "Audits Steam Coming Soon and live store pages for conversion readiness, capsule readability, short-description hook, and"
+default_prompt: "Load steam-page-audit (profit) from .skills/profit/steam-page-audit/SKILL.md and follow its playbook."

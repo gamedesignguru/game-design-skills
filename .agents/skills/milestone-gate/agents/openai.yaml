@@ -1,0 +1,3 @@
+display_name: "milestone-gate"
+short_description: "Validates phase readiness across design, architecture, QA, and commercial evidence, and propagates GDD/brief changes cle"
+default_prompt: "Load milestone-gate (pilot) from .skills/pilot/milestone-gate/SKILL.md and follow its playbook."

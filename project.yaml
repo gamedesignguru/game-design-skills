@@ -1,0 +1,24 @@
+# Four Brothers Framework — Default Project Configuration
+project:
+  name: "My Unity Game"
+  engine: unity
+  unity_version: "6000.x"
+  render_pipeline: "2D URP"
+
+modes:
+  rigor: minimal          # minimal | standard | full
+  automation: collaborative # collaborative | autonomous
+
+team:
+  size: individual        # individual | small_team (enables Dynamic Solo Collapse when individual)
+
+workspace:
+  design_dir: "design"
+  production_dir: "production"
+  marketing_dir: "marketing"
+  unity_project_dir: "UnityProject"
+
+mcp:
+  server_name: "four-brothers"
+  remote_endpoint: "https://api.skills.gamedesignguru.com/mcp"
+  rest_endpoint: "https://api.skills.gamedesignguru.com/api/v1"

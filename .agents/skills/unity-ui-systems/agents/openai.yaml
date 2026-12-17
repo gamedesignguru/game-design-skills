@@ -1,0 +1,3 @@
+display_name: "unity-ui-systems"
+short_description: "Builds UI Toolkit MVVM data-bound interfaces and UGUI responsive Canvas layouts with safe areas, gamepad/keyboard focus "
+default_prompt: "Load unity-ui-systems (proto) from .skills/proto/unity-ui-systems/SKILL.md and follow its playbook."

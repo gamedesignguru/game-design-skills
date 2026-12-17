@@ -1,0 +1,3 @@
+display_name: "unity-code-reviewer"
+short_description: "Executes a 3-pass Unity 6 C# review covering Pass 0 (design intent survival), Pass 1 (frame budget, GC allocations, phys"
+default_prompt: "Load unity-code-reviewer (proto) from .skills/proto/unity-code-reviewer/SKILL.md and follow its playbook."

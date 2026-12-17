@@ -1,0 +1,3 @@
+display_name: "pricing-and-economy"
+short_description: "Validates Paid Prototype pricing hypotheses ($3 slice, $7.99-$14.99 Steam launch), pulls Boxleiter and W.A.R. DNA benchm"
+default_prompt: "Load pricing-and-economy (profit) from .skills/profit/pricing-and-economy/SKILL.md and follow its playbook."

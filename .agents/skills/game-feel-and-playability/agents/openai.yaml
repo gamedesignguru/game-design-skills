@@ -1,0 +1,3 @@
+display_name: "game-feel-and-playability"
+short_description: "Diagnoses flat or unresponsive mechanics using a 7-dimension (/14) Game Feel rubric (hit-stop, trauma shake, squash-stre"
+default_prompt: "Load game-feel-and-playability (proto) from .skills/proto/game-feel-and-playability/SKILL.md and follow its playbook."

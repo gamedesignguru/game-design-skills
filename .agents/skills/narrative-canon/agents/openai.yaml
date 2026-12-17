@@ -1,0 +1,3 @@
+display_name: "narrative-canon"
+short_description: "Enforces canon-first reading from design/narrative/ and maps the S.T.O.R.Y. Model (Stages, Storylines, Characters, Class"
+default_prompt: "Load narrative-canon (pitch) from .skills/pitch/narrative-canon/SKILL.md and follow its playbook."

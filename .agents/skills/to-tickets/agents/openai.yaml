@@ -1,0 +1,3 @@
+display_name: "to-tickets"
+short_description: "Breaks locked specs into vertical tracer-bullet tickets with explicit blocking edges and verifiable acceptance criteria "
+default_prompt: "Load to-tickets (pilot) from .skills/pilot/to-tickets/SKILL.md and follow its playbook."

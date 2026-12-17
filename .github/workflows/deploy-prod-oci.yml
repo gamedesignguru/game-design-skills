@@ -1,0 +1,154 @@
+name: Blue-Green Production Deployment (OCI Micro — skills.gamedesignguru.com)
+
+on:
+  push:
+    branches:
+      - production
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Build in Runner & Blue-Green Deploy to OCI
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Production Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 & Python 3.11
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build Catalog Manifest & Landing Site
+        run: |
+          python3 scripts/build_catalog_manifest.py
+          cd site
+          npm install
+          npm run build
+          test -f dist/index.html
+
+      - name: Determine Inactive Blue-Green Slot on OCI
+        id: slot
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.OCI_SSH_HOST }}
+          username: ${{ secrets.OCI_SSH_USER }}
+          key: ${{ secrets.OCI_SSH_KEY }}
+          script: |
+            set -euo pipefail
+            ROOT_DIR="/home/ubuntu/web_projects/skills.gamedesignguru.com"
+            BLUE_DIR="$ROOT_DIR/blue"
+            GREEN_DIR="$ROOT_DIR/green"
+            CURRENT_LINK="$ROOT_DIR/current"
+            mkdir -p "$BLUE_DIR" "$GREEN_DIR"
+
+            ACTIVE_PATH=""
+            if [ -L "$CURRENT_LINK" ]; then
+              ACTIVE_PATH=$(readlink -f "$CURRENT_LINK")
+            fi
+
+            if [ "$ACTIVE_PATH" = "$BLUE_DIR" ]; then
+              echo "TARGET_SLOT=green"
+              echo "TARGET_DIR=$GREEN_DIR"
+              echo "WEB_PORT=3019"
+              echo "API_PORT=3021"
+              echo "WEB_PM2=skills-web-green"
+              echo "API_PM2=skills-api-green"
+              echo "OLD_WEB_PM2=skills-web-blue"
+              echo "OLD_API_PM2=skills-api-blue"
+            else
+              echo "TARGET_SLOT=blue"
+              echo "TARGET_DIR=$BLUE_DIR"
+              echo "WEB_PORT=3018"
+              echo "API_PORT=3020"
+              echo "WEB_PM2=skills-web-blue"
+              echo "API_PM2=skills-api-blue"
+              echo "OLD_WEB_PM2=skills-web-green"
+              echo "OLD_API_PM2=skills-api-green"
+            fi
+
+      - name: Parse Slot Outputs
+        id: vars
+        run: |
+          echo "${{ steps.slot.outputs.stdout }}" | grep -E '^(TARGET_SLOT|TARGET_DIR|WEB_PORT|API_PORT|WEB_PM2|API_PM2|OLD_WEB_PM2|OLD_API_PM2)=' >> "$GITHUB_OUTPUT"
+
+      - name: Sync Static Site, Skills Catalog & MCP Server to Inactive Slot
+        env:
+          SSH_KEY: ${{ secrets.OCI_SSH_KEY }}
+          SSH_HOST: ${{ secrets.OCI_SSH_HOST }}
+          SSH_USER: ${{ secrets.OCI_SSH_USER }}
+          TARGET_DIR: ${{ steps.vars.outputs.TARGET_DIR }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          rsync -avz --delete -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
+            site/dist/ "${SSH_USER}@${SSH_HOST}:${TARGET_DIR}/site/dist/"
+          rsync -avz --delete --exclude '.env' --exclude 'data/' -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
+            mcp-server/ "${SSH_USER}@${SSH_HOST}:${TARGET_DIR}/mcp-server/"
+          rsync -avz --delete -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
+            .skills/ "${SSH_USER}@${SSH_HOST}:${TARGET_DIR}/.skills/"
+          mkdir -p /tmp/catalog_sync
+          cp site/src/data/catalog.json /tmp/catalog_sync/catalog.json
+          rsync -avz -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
+            /tmp/catalog_sync/ "${SSH_USER}@${SSH_HOST}:${TARGET_DIR}/site/src/data/"
+          rm -f ~/.ssh/deploy_key
+
+      - name: Health Check & Atomic Nginx Upstream Swap
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.OCI_SSH_HOST }}
+          username: ${{ secrets.OCI_SSH_USER }}
+          key: ${{ secrets.OCI_SSH_KEY }}
+          script: |
+            set -euo pipefail
+            ROOT_DIR="/home/ubuntu/web_projects/skills.gamedesignguru.com"
+            TARGET_SLOT="${{ steps.vars.outputs.TARGET_SLOT }}"
+            TARGET_DIR="${{ steps.vars.outputs.TARGET_DIR }}"
+            WEB_PORT="${{ steps.vars.outputs.WEB_PORT }}"
+            API_PORT="${{ steps.vars.outputs.API_PORT }}"
+            WEB_PM2="${{ steps.vars.outputs.WEB_PM2 }}"
+            API_PM2="${{ steps.vars.outputs.API_PM2 }}"
+            OLD_WEB_PM2="${{ steps.vars.outputs.OLD_WEB_PM2 }}"
+            OLD_API_PM2="${{ steps.vars.outputs.OLD_API_PM2 }}"
+            UPSTREAM_CONF="/etc/nginx/conf.d/skills-upstream.conf"
+
+            # Link shared production .env for API/MCP secrets if present
+            if [ -f "$ROOT_DIR/shared/.env" ]; then
+              ln -sfn "$ROOT_DIR/shared/.env" "$TARGET_DIR/mcp-server/.env"
+            fi
+
+            python3 -m venv "$ROOT_DIR/venv" || true
+            "$ROOT_DIR/venv/bin/pip" install -q -r "$TARGET_DIR/mcp-server/requirements.txt"
+
+            pm2 delete "$WEB_PM2" "$API_PM2" 2>/dev/null || true
+            pm2 start "python3 -m http.server $WEB_PORT --bind 127.0.0.1 --directory $TARGET_DIR/site/dist" --name "$WEB_PM2"
+            FOUR_BROTHERS_HOST=127.0.0.1 FOUR_BROTHERS_PORT="$API_PORT" pm2 start "$ROOT_DIR/venv/bin/python3" \
+              --name "$API_PM2" --interpreter none --cwd "$TARGET_DIR/mcp-server" -- -m uvicorn http_server:app --host 127.0.0.1 --port "$API_PORT"
+
+            for i in $(seq 1 12); do
+              if curl -fsS "http://127.0.0.1:$WEB_PORT/" >/dev/null 2>&1 && curl -fsS "http://127.0.0.1:$API_PORT/health" >/dev/null 2>&1; then
+                break
+              fi
+              sleep 2
+            done
+
+            curl -fsS "http://127.0.0.1:$WEB_PORT/" >/dev/null
+            curl -fsS "http://127.0.0.1:$API_PORT/health" >/dev/null
+
+            cat <<EOF | sudo tee "$UPSTREAM_CONF" >/dev/null
+            upstream skills_web_upstream { server 127.0.0.1:$WEB_PORT; }
+            upstream skills_api_upstream { server 127.0.0.1:$API_PORT; }
+            EOF
+            sudo nginx -t
+            sudo systemctl reload nginx
+
+            ln -sfn "$TARGET_DIR" "$CURRENT_LINK"
+            sleep 3
+            pm2 delete "$OLD_WEB_PM2" "$OLD_API_PM2" 2>/dev/null || true
+            pm2 save
+            echo "=== BLUE-GREEN DEPLOY TO $TARGET_SLOT (WEB=$WEB_PORT, API=$API_PORT) COMPLETE ==="

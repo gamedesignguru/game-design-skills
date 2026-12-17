@@ -1,0 +1,3 @@
+display_name: "grill-and-spec"
+short_description: "Interrogates ambiguous feature requests via structured /grill-me questioning, sharpens domain terminology, and synthesiz"
+default_prompt: "Load grill-and-spec (pilot) from .skills/pilot/grill-and-spec/SKILL.md and follow its playbook."

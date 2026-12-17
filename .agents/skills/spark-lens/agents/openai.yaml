@@ -1,0 +1,3 @@
+display_name: "spark-lens"
+short_description: "Protects fragile early game ideas from premature scoring or feature bloat while exploring the design space, core fantasy"
+default_prompt: "Load spark-lens (pitch) from .skills/pitch/spark-lens/SKILL.md and follow its playbook."

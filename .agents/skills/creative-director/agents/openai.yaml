@@ -1,0 +1,3 @@
+display_name: "creative-director"
+short_description: "Defines 3-5 creative pillars, 6 Ps intake, Fantasy/Loop/Twist framing, and the W.A.R. Model (Worlds, Activities, Resourc"
+default_prompt: "Load creative-director (pitch) from .skills/pitch/creative-director/SKILL.md and follow its playbook."

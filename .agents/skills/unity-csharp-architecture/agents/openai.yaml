@@ -1,0 +1,3 @@
+display_name: "unity-csharp-architecture"
+short_description: "Enforces Unity 6 ScriptableObject-to-MonoBehaviour bridges, .asmdef boundaries, pure C# Core rules decoupled from UI, se"
+default_prompt: "Load unity-csharp-architecture (proto) from .skills/proto/unity-csharp-architecture/SKILL.md and follow its playbook."

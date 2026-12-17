@@ -1,0 +1,3 @@
+display_name: "one-page-gdd"
+short_description: "Authors design/game-brief.md (minimal rigor) or modular SCOPE + W.A.R. system GDDs (standard/full rigor) with explicit L"
+default_prompt: "Load one-page-gdd (pitch) from .skills/pitch/one-page-gdd/SKILL.md and follow its playbook."

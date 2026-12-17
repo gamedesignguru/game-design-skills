@@ -1,0 +1,3 @@
+display_name: "profit"
+short_description: "Brother 3 Umbrella Persona (Commercial Strategist & Storefront Lead). Connects game design to real Steam market demand v"
+default_prompt: "Load profit (profit) from .skills/profit/SKILL.md and follow its playbook."

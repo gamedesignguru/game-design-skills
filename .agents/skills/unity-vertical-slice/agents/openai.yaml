@@ -1,0 +1,3 @@
+display_name: "unity-vertical-slice"
+short_description: "Converts a Pitch brief or Pilot tracer-bullet ticket into a playable, Play-Mode-verified Unity 6 vertical slice and iter"
+default_prompt: "Load unity-vertical-slice (proto) from .skills/proto/unity-vertical-slice/SKILL.md and follow its playbook."

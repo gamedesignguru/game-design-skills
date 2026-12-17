@@ -1,0 +1,3 @@
+display_name: "studio-router"
+short_description: "Master Four Brothers Studio router that inspects project.yaml and workspace lifecycle state, handles @pitch/@pilot/@prof"
+default_prompt: "Load studio-router (router) from .skills/studio-router/SKILL.md and follow its playbook."

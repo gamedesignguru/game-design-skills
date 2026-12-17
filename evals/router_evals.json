@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "prompt": "@pitch I want a cozy roguelike deckbuilder about repairing haunted lighthouses.",
+      "expected_brother": "pitch"
+    },
+    {
+      "prompt": "Explore the core loop fantasy and write a one-page game brief before touching Unity.",
+      "expected_brother": "pitch"
+    },
+    {
+      "prompt": "Critique my FTUE design and run a red team player walkthrough.",
+      "expected_brother": "pitch"
+    },
+    {
+      "prompt": "@pilot Check my git commits against design/game-brief.md and run scope-check.",
+      "expected_brother": "pilot"
+    },
+    {
+      "prompt": "We have a Unity Fellowship deadline in 8 days, slice the spec into vertical tracer-bullet tickets and build a cut list.",
+      "expected_brother": "pilot"
+    },
+    {
+      "prompt": "@profit Audit my Steam Coming Soon page and optimize my top 20 Steam tags.",
+      "expected_brother": "profit"
+    },
+    {
+      "prompt": "Should we price this vertical slice at $3 on itch.io and $14.99 on Steam Next Fest? Draft launch funnel emails.",
+      "expected_brother": "profit"
+    },
+    {
+      "prompt": "@proto Build the parry vertical slice in Unity 6 with ScriptableObject data and check GC allocations.",
+      "expected_brother": "proto"
+    },
+    {
+      "prompt": "The combat feels flat—run a game feel hit-stop pass and run EditMode tests via unity CLI.",
+      "expected_brother": "proto"
+    },
+    {
+      "prompt": "Switch engine to Godot and load the Godot pack.",
+      "expected_brother": "engine",
+      "expected_engine": "godot"
+    }
+  ]
+}

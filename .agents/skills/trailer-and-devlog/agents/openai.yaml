@@ -1,0 +1,3 @@
+display_name: "trailer-and-devlog"
+short_description: "Produces 45-second gameplay-first trailer shot plans, timecoded reviews, Shorts/devlog hooks, and press-pitching checkli"
+default_prompt: "Load trailer-and-devlog (profit) from .skills/profit/trailer-and-devlog/SKILL.md and follow its playbook."

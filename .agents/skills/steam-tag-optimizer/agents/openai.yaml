@@ -1,0 +1,3 @@
+display_name: "steam-tag-optimizer"
+short_description: "Executes the 4-part Steam Tag Wizard workflow using W.A.R. DNA comp matching across 21,000+ Steam titles to profile 5-10"
+default_prompt: "Load steam-tag-optimizer (profit) from .skills/profit/steam-tag-optimizer/SKILL.md and follow its playbook."

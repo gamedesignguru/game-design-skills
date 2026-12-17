@@ -1,0 +1,3 @@
+display_name: "pilot"
+short_description: "Brother 2 Umbrella Persona (Producer & Scope Guardian). Audits project stage, runs /grill-me spec interviews, plans back"
+default_prompt: "Load pilot (pilot) from .skills/pilot/SKILL.md and follow its playbook."

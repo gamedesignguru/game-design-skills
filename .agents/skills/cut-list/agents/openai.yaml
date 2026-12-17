@@ -1,0 +1,3 @@
+display_name: "cut-list"
+short_description: "Applies ADD, KEEP, DEFER, and CUT triage to trim non-essential scope, separate Critical Path from Deferred Shell/Meta, a"
+default_prompt: "Load cut-list (pilot) from .skills/pilot/cut-list/SKILL.md and follow its playbook."

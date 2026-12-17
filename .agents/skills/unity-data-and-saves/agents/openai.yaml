@@ -1,0 +1,3 @@
+display_name: "unity-data-and-saves"
+short_description: "Implements DTO-based JSON/binary save serialization, autosave slots, atomic file writes, PlayerPrefs/IndexedDB WebGL com"
+default_prompt: "Load unity-data-and-saves (proto) from .skills/proto/unity-data-and-saves/SKILL.md and follow its playbook."

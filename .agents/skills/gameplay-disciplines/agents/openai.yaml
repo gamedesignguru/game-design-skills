@@ -1,0 +1,3 @@
+display_name: "gameplay-disciplines"
+short_description: "Modular Unity 6 implementation playbook covering 2D/3D movement, cameras, input buffering, physics tuning, URP/HLSL shad"
+default_prompt: "Load gameplay-disciplines (proto) from .skills/proto/gameplay-disciplines/SKILL.md and follow its playbook."

@@ -1,0 +1,3 @@
+display_name: "pitch-and-festival"
+short_description: "Evaluates publisher, investor, and Unity Fellowship/grant pitch readiness, maps 12-month Paid Prototype milestones, desi"
+default_prompt: "Load pitch-and-festival (profit) from .skills/profit/pitch-and-festival/SKILL.md and follow its playbook."

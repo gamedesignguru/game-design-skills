@@ -1,0 +1,3 @@
+display_name: "build-and-ship"
+short_description: "Automates WebGL/Windows Unity 6 build verification, itch.io butler pushes, SteamPipe (app_build, steamcmd, SetLive) chec"
+default_prompt: "Load build-and-ship (proto) from .skills/proto/build-and-ship/SKILL.md and follow its playbook."

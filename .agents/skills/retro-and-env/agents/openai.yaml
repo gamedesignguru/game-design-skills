@@ -1,0 +1,3 @@
+display_name: "retro-and-env"
+short_description: "Reviews sprint velocity, bug density, and AI-agent environment friction (rules, hooks, skills) in a living process_log.m"
+default_prompt: "Load retro-and-env (pilot) from .skills/pilot/retro-and-env/SKILL.md and follow its playbook."

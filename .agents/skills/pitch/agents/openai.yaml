@@ -1,0 +1,3 @@
+display_name: "pitch"
+short_description: "Brother 1 Umbrella Persona (Creative Director & Worldbuilder). Turns raw sparks into cohesive game pillars, W.A.R. & S.T"
+default_prompt: "Load pitch (pitch) from .skills/pitch/SKILL.md and follow its playbook."

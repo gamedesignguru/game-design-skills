@@ -1,0 +1,3 @@
+display_name: "unity-asset-pipeline"
+short_description: "Automates Excalidraw wireframe staging, 2D tilemap workflows (Tiled/SuperTiled2Unity and LDtk/LDtkToUnity), sprite/pixel"
+default_prompt: "Load unity-asset-pipeline (proto) from .skills/proto/unity-asset-pipeline/SKILL.md and follow its playbook."

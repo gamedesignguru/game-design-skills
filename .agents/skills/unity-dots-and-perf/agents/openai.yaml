@@ -1,0 +1,3 @@
+display_name: "unity-dots-and-perf"
+short_description: "Guides CPU vs GPU profiling, draw-call batching, object pooling, Burst/Jobs parallelization, and DOTS/ECS hot paths when"
+default_prompt: "Load unity-dots-and-perf (proto) from .skills/proto/unity-dots-and-perf/SKILL.md and follow its playbook."

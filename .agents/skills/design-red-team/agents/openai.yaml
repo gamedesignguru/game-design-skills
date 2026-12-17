@@ -1,0 +1,3 @@
+display_name: "design-red-team"
+short_description: "Clean-room evidence-based game design critique separating verified facts from assumptions and running 7-persona player w"
+default_prompt: "Load design-red-team (pitch) from .skills/pitch/design-red-team/SKILL.md and follow its playbook."

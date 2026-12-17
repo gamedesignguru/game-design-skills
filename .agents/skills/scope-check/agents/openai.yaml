@@ -1,0 +1,3 @@
+display_name: "scope-check"
+short_description: "Read-only static analysis comparing baseline scope docs against git log and code diffs using deterministic Net Scope Cha"
+default_prompt: "Load scope-check (pilot) from .skills/pilot/scope-check/SKILL.md and follow its playbook."

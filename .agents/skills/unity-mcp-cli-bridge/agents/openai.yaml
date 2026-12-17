@@ -1,0 +1,3 @@
+display_name: "unity-mcp-cli-bridge"
+short_description: "Drives live Unity 6 Editors and cold-starts via standalone unity CLI (com.unity.pipeline) and Unity MCP with preflight c"
+default_prompt: "Load unity-mcp-cli-bridge (proto) from .skills/proto/unity-mcp-cli-bridge/SKILL.md and follow its playbook."
